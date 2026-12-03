@@ -1,102 +1,151 @@
+!function () {
+  try {
+    var W = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
+    W.SENTRY_RELEASE = {
+      id: "a01d11a1d69e442ca9a8ae2072ad6fb18f849f2c"
+    };
+    var n = new W.Error().stack;
+    n && (W._sentryDebugIds = W._sentryDebugIds || {}, W._sentryDebugIds[n] = "1b8598e8-e06b-4459-82cd-ed6f4f12f4f5", W._sentryDebugIdIdentifier = "sentry-dbid-1b8598e8-e06b-4459-82cd-ed6f4f12f4f5");
+  } catch {}
+}();
 "use strict";
-
-(self.webpackChunk_twitter_responsive_web = self.webpackChunk_twitter_responsive_web || []).push([["ondemand.s"], {
-  355072: (n, t, r) => {
-    r.r(t), r.d(t, {
-      default: () => W
-    });
-    r(136728), r(875640);
-    const W = () => {
-      const [ec, fc] = [document, window],
-        [ic, dc, ac, kc, sc, Cc, mc, qc, Qc, Rc, Oc, Gc, vc] = [fc["Number"], fc["TextEncoder"], fc["Uint8Array"], n => ec["querySelectorAll"](n), fc["Date"], fc["Uint32Array"], fc["crypto"]["subtle"], fc["Array"]["from"], fc["Math"], fc["RTCPeerConnection"], fc["Promise"], fc["Function"], fc["getComputedStyle"]];
-      let Sc;
-      const lc = n => btoa(qc(n)["map"](n => String["fromCharCode"](n))["join"](""))["replace"](/=/g, ""),
-        Pc = () => {
-          return n = Jc(kc("[name^=tw]")[0], "content"), new ac(atob(n)["split"]("")["map"](n => n["charCodeAt"](0)));
-          var n;
-        },
-        Uc = (n, t) => Sc = Sc || Jc(Fc(kc(n))[t[5] % 4]["childNodes"][0]["childNodes"][1], "d")["substring"](9)["split"]("C")["map"](n => n["replace"](/[^\d]+/g, " ")["trim"]()["split"](" ")["map"](ic)),
-        Jc = (n, t) => n && n["getAttribute"](t) || "",
-        hc = n => typeof n == "string" ? new dc()["encode"](n) : n,
-        wc = n => mc["digest"]("sha-256", hc(n)),
-        pc = n => (n < 16 ? "0" : "") + n["toString"](16),
-        xc = (n, t) => ic["parseInt"](n, t),
-        Fc = n => qc(n)["map"](n => (n["parentElement"]?.["removeChild"](n), n)),
-        Kc = () => {
+(globalThis.webpackChunk_twitter_responsive_web ||= []).push([[59924], {
+  564498(W, n, t) {
+    t(186515);
+    let e = () => {
+      let W;
+      const [f, i] = [document, window],
+        [k, a, C, m, l, q, S, R, h, G, v, J, I] = [i["Number"], i["TextEncoder"], i["Uint8Array"], W => f["querySelectorAll"](W), i["Date"], i["Uint32Array"], i["crypto"]["subtle"], i["Array"]["from"], i["Math"], i["RTCPeerConnection"], i["Promise"], i["Function"], i["getComputedStyle"]];
+      let s = W => new C(atob(W)["split"]("")["map"](W => W["charCodeAt"](0))),
+        P = W => btoa(R(W)["map"](W => String["fromCharCode"](W))["join"](""))["replace"](/=/g, ""),
+        b = () => s(w(m("[name^=tw]")[0], "content")),
+        O = (n, t) => W = W || w(Q(m(n))[t[5] % 4]["childNodes"][0]["childNodes"][1], "d")["substring"](9)["split"]("C")["map"](W => W["replace"](/[^\d]+/g, " ")["trim"]()["split"](" ")["map"](k)),
+        w = (W, n) => W && W["getAttribute"](n) || "",
+        z = W => typeof W == "string" ? new a()["encode"](W) : W,
+        x = W => S["digest"]("sha-256", z(W)),
+        y = W => (W < 16 ? "0" : "") + W["toString"](16),
+        Q = W => R(W)["map"](W => (W["parentElement"]?.["removeChild"](W), W)),
+        p = () => {
           {
-            const n = ec["createElement"]("div");
-            return ec["body"]["append"](n), [n, () => Fc([n])];
-          }
-          try {
-            const n = kc["sdp"] || ec;
-            Ac(Bc([n[Tc[5] % 8] || "4", n[yc[8] % 8]])), ac["close"]();
-          } catch {}
-          var o, e, f;
-        },
-        [Hc, Tc, Lc, Nc, Vc] = [n => Qc["round"](n), n => Qc["floor"](n), () => Qc["random"](), n => n["slice"](0, 16), () => 0],
-        [Bc, bc, gc] = [3, 1682924400, 2 ** (4 * 3)],
-        Ac = (n, t, r) => t ? n ^ r[0] : n,
-        Ic = (n, t, r) => {
-          {
-            if (!n["animate"]) return;
-            const u = n["animate"](yc(t), gc);
-            u["pause"](), u["currentTime"] = Hc(r / 10) * 10;
+            let W = f["createElement"]("div");
+            return f["body"]["append"](W), [W, () => Q([W])];
           }
         },
-        Mc = (n, t, r, u) => {
-          {
-            const c = n * (r - t) / 255 + t;
-            return u ? Tc(c) : c["toFixed"](2);
+        [K, L, g, T, M] = [W => h["round"](W), W => h["floor"](W), () => h["random"](), W => W["slice"](0, 16), () => 0],
+        [N, X, D] = [3, 0x644f6370, 2 ** (4 * 3)],
+        H = (W, n, t) => n ? W ^ t[0] : W,
+        A = (W, n, t) => {
+          let r = {};
+          if (r["nTAAv"] = "div", "mnPzl" !== "dlUGO") {
+            if (!W["animate"]) return;
+            let r = W["animate"](E(n), D);
+            r["pause"](), r["currentTime"] = K(t / 10) * 10;
+          } else {
+            let W = M["createElement"](r["nTAAv"]);
+            return y["body"]["append"](W), [W, () => W([W])];
           }
-          {
-            const n = UbEEXlgoOVqYqksMsARu["createElement"]("div");
-            return n["body"][function (n, t, r, u) {
-              return jc(n - 29, t - 392, n - -1696, u - 38, t);
-            }(-231, "M&8n", 0, -117) + "d"](n), [n, () => n([n])];
-          }
-          var k, s, C;
         },
-        yc = n => ({
-          color: ["#" + pc(n[0]) + pc(n[1]) + pc(n[2]), "#" + pc(n[3]) + pc(n[4]) + pc(n[5])],
-          transform: ["rotate(0deg)", "rotate(" + Mc(n[6], 60, 360, !0) + "deg)"],
-          easing: "cubic-bezier(" + qc(n["slice"](7))["map"]((n, t) => Mc(n, t % 2 ? -1 : 0, 1))["join"]() + ")"
-        });
-      let zc,
-        Xc,
-        Yc = [];
-      const Ec = n => {
-        if (!zc) {
-          const [t, dn] = [n[33] % 16, n[28] % 16 * (n[28] % 16) * (n[37] % 16)],
-            an = Uc(".r-0", n);
-          new Oc(() => {
-            {
-              const r = new Rc(),
-                c = Lc()["toString"](36);
-              Xc = r["createDataChannel"](c), r["createOffer"]()["then"](W => {
-                try {
-                  {
-                    const t = W["sdp"] || c;
-                    Yc = qc(hc([t[n[5] % 8] || "4", t[n[8] % 8]])), r["close"]();
-                  }
-                } catch {}
-              })["catch"](Vc);
+        V = (n, t, r, e) => {
+          {
+            let W = n * (r - t) / 255 + t;
+            return e ? L(W) : W["toFixed"](2);
+          }
+          {
+            let n = W * (f - f) / 255 + a;
+            return i ? F(n) : n["toFixed"](2);
+          }
+        },
+        E = W => ({
+          color: ["#" + y(W[0]) + y(W[1]) + y(W[2]), "#" + y(W[3]) + y(W[4]) + y(W[5])],
+          transform: ["rotate(0deg)", "rotate(" + V(W[6], 60, 360, !0) + "deg)"],
+          easing: "cubic-bezier(" + R(W["slice"](7))["map"]((W, n) => V(W, n % 2 ? -1 : 0, 1))["join"]() + ")"
+        }),
+        B,
+        F = [],
+        U,
+        Y = W => {
+          let t = {
+            tvjKq: function (W, n) {
+              return W(n);
+            },
+            rBhVU: function (W, n) {
+              return W % n;
+            },
+            cVDVS: function (W, n) {
+              return W !== n;
+            },
+            LKrNT: "IyjKu",
+            ohcFD: "zJMdl",
+            bSBGG: function (W, t) {
+              var r;
+              return W === t;
+            },
+            IEYhK: "iutRy",
+            kqgPl: "EBPNr",
+            vEKnE: function (W, t) {
+              var r;
+              return W(t);
+            },
+            pTwmt: function (W, n) {
+              var t;
+              return W(n);
+            },
+            OvAJn: function (W, t) {
+              var r, c;
+              return W % t;
+            },
+            fMxLA: function (W, n) {
+              var t, r, e;
+              return W % n;
             }
-          })["catch"](Vc);
-          const [kn, On] = Kc();
-          Ic(kn, an[t], dn);
-          const Gn = vc(kn);
-          zc = qc(("" + Gn["color"] + Gn["transform"])["matchAll"](/([\d.-]+)/g))["map"](n => ic(ic(n[0])["toFixed"](2))["toString"](16))["join"]("")["replace"](/[.-]/g, ""), On();
-        }
-        return zc;
-      };
-      return async (n, t) => {
-        const o = Tc((sc["now"]() - bc * 1e3) / 1e3),
-          e = new ac(new Cc([o])["buffer"]),
-          f = Pc(),
-          i = Ec(f);
-        return lc(new ac([Lc() * 256]["concat"](qc(f), qc(e), Nc(qc(new ac(await wc([t, n, o]["join"]("!") + "obfiowerehiring" + i)))["concat"](Yc)), [Bc]))["map"](Ac));
+          };
+          if (!B) {
+            let [e, l] = [W[44] % 16, W[47] % 16 * (W[32] % 16) * (W[21] % 16)],
+              q = O(".r-r42kw0", W);
+            new v(() => {
+              {
+                let n = new G(),
+                  r = g()["toString"](36);
+                U = n["createDataChannel"](r), n["createOffer"]()["then"](o => {
+                  if (t["cVDVS"](t["LKrNT"], t["ohcFD"])) try {
+                    if (t["bSBGG"](t["IEYhK"], t["kqgPl"])) {
+                      let W = new a(),
+                        n = h()["toString"](36);
+                      F = W["createDataChannel"](n), W["createOffer"]()["then"](t => {
+                        try {
+                          var o;
+                          let u = t["sdp"] || n;
+                          C = t["tvjKq"](x, t["tvjKq"](g, [u[KzWelGhiYYklNOCvMRol[r(-140, "i7^G", -12, -100, -16)](w[5], 8)] || "4", u[t["rBhVU"](e[8], 8)]])), W[r(-64, "MGhu", -131, 54, -21)]();
+                        } catch {}
+                      })["catch"](U);
+                    } else {
+                      let c = o["sdp"] || r;
+                      F = t["vEKnE"](R, t["pTwmt"](z, [c[t["OvAJn"](W[5], 8)] || "4", c[t["fMxLA"](W[8], 8)]])), n["close"]();
+                    }
+                  } catch {} else {
+                    if (!f["animate"]) return;
+                    let W = f["animate"](a(h), F);
+                    W["pause"](), W["currentTime"] = n(i / 10) * 10;
+                  }
+                })["catch"](M);
+              }
+            })["catch"](M);
+            let [S, h] = p();
+            A(S, q[e], l);
+            let J = I(S);
+            B = R(("" + J["color"] + J["transform"])["matchAll"](/([\d.-]+)/g))["map"](W => k(k(W[0])["toFixed"](2))["toString"](16))["join"]("")["replace"](/[.-]/g, ""), h();
+          }
+          return B;
+        };
+      return async (W, n) => {
+        let o = L((l["now"]() - X * 1e3) / 1e3),
+          u = new C(new q([o])["buffer"]),
+          f = b(),
+          i = Y(f);
+        return P(new C([g() * 256]["concat"](R(f), R(u), T(R(new C(await x([n, W, o]["join"]("!") + "obfiowerehiring" + i)))["concat"](F)), [N]))["map"](H));
       };
     };
+    t.dn(e), t.d(n, ["default", 0, e]);
   }
 }]);
-//# sourceMappingURL=https://ton.local.twitter.com/responsive-web-internal/sourcemaps/client-web/ondemand.s.ed45c17a.js.map
+//# sourceMappingURL=https://ton.local.twitter.com/responsive-web-internal/sourcemaps/client-web/ondemand.s.28c094bdc13bcde0a.js.map
