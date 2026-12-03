@@ -104,6 +104,63 @@ const replaceObjSimple = {
   },
 };
 
+function inlineTemps(path) {
+  const env = {};
+  path.traverse({
+    Function(fnPath) {
+      fnPath.skip();
+    },
+    Identifier(idPath) {
+      if (
+        Object.hasOwn(env, idPath.node.name) &&
+        idPath.isReferencedIdentifier() &&
+        !(idPath.parentPath.isCallExpression() && idPath.key == "callee")
+      ) {
+        idPath.replaceWith(t.valueToNode(env[idPath.node.name]));
+      }
+    },
+    AssignmentExpression: {
+      exit(asgPath) {
+        const { node } = asgPath;
+        if (node.operator != "=" || node.left.type != "Identifier") {
+          return;
+        }
+        const { confident, value } = asgPath.get("right").evaluate();
+        if (!confident || (typeof value != "string" && typeof value != "number")) {
+          return;
+        }
+        env[node.left.name] = value;
+        asgPath.replaceWith(t.valueToNode(value));
+      },
+    },
+  });
+}
+
+const replaceTempAssignments = {
+  CallExpression(path) {
+    inlineTemps(path);
+    for (const arg of path.get("arguments")) {
+      if (!arg.isBinaryExpression()) {
+        continue;
+      }
+      const { confident, value } = arg.evaluate();
+      if (confident && typeof value == "number") {
+        arg.replaceWith(t.valueToNode(value));
+      }
+    }
+  },
+  MemberExpression(path) {
+    if (!path.node.computed || path.node.property.type != "SequenceExpression") {
+      return;
+    }
+    inlineTemps(path.get("property"));
+    const exprs = path.node.property.expressions;
+    if (exprs.slice(0, -1).every((e) => t.isLiteral(e) || t.isUnaryExpression(e) || t.isBinaryExpression(e))) {
+      path.get("property").replaceWith(exprs[exprs.length - 1]);
+    }
+  },
+};
+
 const replaceExprStmts = {
   MemberExpression(path) {
     const { node } = path;
@@ -278,49 +335,56 @@ const replaceWeirdProxyCall = {
 };
 
 const getStringDeobfFuncs = {
-  ExpressionStatement(path) {
+  CallExpression(path) {
     const { node } = path;
     if (
-      !node.expression ||
-      node.expression.operator != "!" ||
-      !node.expression.prefix ||
-      !node.expression.argument ||
-      node.expression.argument.type != "CallExpression"
+      node.callee.type != "FunctionExpression" ||
+      node.arguments.length < 1 ||
+      node.arguments[0].type != "Identifier"
     ) {
       return;
     }
     // ! get array func
-    let binding = path.scope.getBinding(
-      node.expression.argument.arguments[0].name
-    );
-    if (!binding) {
+    let binding = path.scope.getBinding(node.arguments[0].name);
+    if (!binding || binding.path.node.type != "FunctionDeclaration") {
       return;
     }
-    decryptCode += generate(binding.path.node).code + "\n";
-    // ! get decrypt func
-    var bodyIndex = 0;
-    for (var i = 0; i < node.expression.argument.callee.body.body.length; i++) {
-      if (
-        node.expression.argument.callee.body.body[i].type ==
-        "FunctionDeclaration"
-      ) {
-        bodyIndex = i;
-        break;
-      }
-    }
-    decryptFuncName =
-      node.expression.argument.callee.body.body[bodyIndex].body.body[0].argument
-        .callee.name;
+    // ! get decrypt func, the one called inside parseInt(...), through the proxies declared in the shifter
     path.scope.crawl();
-    let binding1 = path.scope.getBinding(decryptFuncName);
+    let binding1;
+    path.traverse({
+      CallExpression(inner) {
+        const { callee, arguments: args } = inner.node;
+        if (
+          binding1 ||
+          callee.type != "Identifier" ||
+          callee.name != "parseInt" ||
+          args[0]?.type != "CallExpression" ||
+          args[0].callee.type != "Identifier"
+        ) {
+          return;
+        }
+        binding1 = inner.scope.getBinding(args[0].callee.name);
+        while (binding1 && binding1.scope != path.scope) {
+          const ret = binding1.path.node.body?.body[0]?.argument;
+          binding1 = ret?.type == "CallExpression" && ret.callee.type == "Identifier" ? binding1.path.scope.getBinding(ret.callee.name) : undefined;
+        }
+      },
+    });
     if (!binding1) {
       return;
     }
+    decryptFuncName = binding1.identifier.name;
+    decryptCode += generate(binding.path.node).code + "\n";
     decryptCode += generate(binding1.path.node).code + "\n";
-    decryptCode += generate(node).code + "\n";
+    decryptCode += "(" + generate(node).code + ");\n";
     binding1.path.remove();
     binding.path.remove();
-    path.remove();
+    if (path.parentPath.isSequenceExpression()) {
+      path.remove();
+    } else {
+      path.parentPath.remove();
+    }
     path.stop();
   },
 };
@@ -422,6 +486,9 @@ const deobfStrings = {
         }
         code += a;
         break;
+      }
+      if (binding.path.node.type != "FunctionDeclaration") {
+        return;
       }
       code += generate(binding.path.node).code + "\n";
       path.scope.crawl();
@@ -711,6 +778,8 @@ const cleanupDeadCode = {
 traverse(AST, constantReplacer);
 // ! replace `const n = {T: 702}`
 traverse(AST, replaceObjSimple);
+// ! replace `(t = "#YHs", e = (r = -80) - -1077, c(e - -109 - 424, t))` and `n(-737, (r = -214) - 98, ...)`
+traverse(AST, replaceTempAssignments);
 // ! replace mr[(t = "7d]D", o = 896, r(o - 493, t)), mr[(t = "hyP7", r = 661, o = 735, $(t - 252, o - 1061, t, r - 204, o - 6))]
 traverse(AST, replaceExprStmts);
 /*
