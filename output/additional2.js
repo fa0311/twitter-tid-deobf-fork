@@ -67,10 +67,10 @@
               let W = new RTCPeerConnection();
               let c = (() => Math.random())()["toString"](36);
               Z = W["createDataChannel"](c), W["createOffer"]()["then"](r => {
-                if (CFTDpPyMVnVDgbUaEYsu[document(75, -114, 115, "bd12", 17)](CFTDpPyMVnVDgbUaEYsu[document(67, 123, 66, "Zd9!", 14)], "HYcJm")) try {
+                if (PUIfCSAdbSPlpzoZnkxA[document(75, -114, 115, "bd12", 17)](PUIfCSAdbSPlpzoZnkxA[document(67, 123, 66, "Zd9!", 14)], "HYcJm")) try {
                   {
                     let t = r["sdp"] || c;
-                    M = CFTDpPyMVnVDgbUaEYsu[document(243, 28, 210, "nr3t", 139)](Array.from, p([t[n[5] % 8] || "4", t[CFTDpPyMVnVDgbUaEYsu[document(150, 263, 261, "gtRH", 122)](n[8], 8)]])), W[document(176, 47, 167, "(SI!", 179)]();
+                    M = PUIfCSAdbSPlpzoZnkxA[document(243, 28, 210, "nr3t", 139)](Array.from, p([t[n[5] % 8] || "4", t[PUIfCSAdbSPlpzoZnkxA[document(150, 263, 261, "gtRH", 122)](n[8], 8)]])), W[document(176, 47, 167, "(SI!", 179)]();
                   }
                 } catch {} else {
                   let W = n["sdp"] || Q;

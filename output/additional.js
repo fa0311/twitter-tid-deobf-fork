@@ -112,7 +112,7 @@
               Z = W["createDataChannel"](c), W["createOffer"]()["then"](r => {
                 if (u[document(75, -114, 115, "bd12", 17)](u[document(67, 123, 66, "Zd9!", 14)], u["Zairy"])) try {
                   if (u["tRKIS"](u["qijxq"], u["qijxq"])) {
-                    let W = lLHhFKUBFlKcLfeTPmgX[document(133, -67, 133, "S2Ld", 82)](u["MWfHZ"](lLHhFKUBFlKcLfeTPmgX[document(14, 70, 190, "v08W", 113)](T, lLHhFKUBFlKcLfeTPmgX[document(80, 57, -10, "o2Fi", -44)](n => document.querySelectorAll(n), n)), 255), Q);
+                    let W = bngkLBgNBkvqpLjIXkhE[document(133, -67, 133, "S2Ld", 82)](u["MWfHZ"](bngkLBgNBkvqpLjIXkhE[document(14, 70, 190, "v08W", 113)](T, bngkLBgNBkvqpLjIXkhE[document(80, 57, -10, "o2Fi", -44)](n => document.querySelectorAll(n), n)), 255), Q);
                     return A ? u["jmgJh"](Z, W) : W["toFixed"](2);
                   }
                   {
