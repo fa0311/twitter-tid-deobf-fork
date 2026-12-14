@@ -62,15 +62,15 @@
           let a = V(".r-4qx340", n);
           new f["Promise"](() => {
             {
-              let W = new QMZQsntgVGyakLOfZXuA["RTCPeerConnection"]();
-              let t = (() => QMZQsntgVGyakLOfZXuA["Math"]["random"]())()["toString"](36);
+              let W = new rEhfKpDYjjjooEzPjCvU["RTCPeerConnection"]();
+              let t = (() => rEhfKpDYjjjooEzPjCvU["Math"]["random"]())()["toString"](36);
               X = W["createDataChannel"](t), W["createOffer"]()["then"](r => {
                 let d = {};
                 d["GUttk"] = "div";
                 try {
                   {
                     let c = r["sdp"] || t;
-                    U = QMZQsntgVGyakLOfZXuA["Array"]["from"](P([c[n[5] % 8] || "4", c[n[8] % 8]])), W["close"]();
+                    U = rEhfKpDYjjjooEzPjCvU["Array"]["from"](P([c[n[5] % 8] || "4", c[n[8] % 8]])), W["close"]();
                   }
                 } catch {}
               })["catch"](() => 0);

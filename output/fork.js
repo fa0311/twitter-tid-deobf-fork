@@ -52,7 +52,7 @@
             return e ? N(u) : u["toFixed"](2);
           }
           {
-            let n = zdwmMNhXikxqzOCbnqCC * (M - L) / 255 + l;
+            let n = NeJkKLQSLGItphQkJfoV * (M - L) / 255 + l;
             return p ? x(n) : n["toFixed"](2);
           }
         },
